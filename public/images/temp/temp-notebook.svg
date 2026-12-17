@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- 임시 상품 그림: 스프링 노트 -->
+  <rect width="400" height="400" fill="#fce8e3"/>
+  <g fill="none" stroke="#2f4a40" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M135 255l10-45L235 120l35 35-90 90z"/><path d="M215 140l35 35"/></g>
+  <text x="200" y="340" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#2f4a40">스프링 노트</text>
+</svg>

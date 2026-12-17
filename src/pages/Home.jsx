@@ -1,5 +1,7 @@
 import Header from '../components/Header.jsx'
 import Hero from '../components/Hero.jsx'
+import CategoryShortcuts from '../components/CategoryShortcuts.jsx'
+import ProductList from '../components/ProductList.jsx'
 
 function Home() {
   return (
@@ -7,8 +9,8 @@ function Home() {
       <Header />
       <main>
         <Hero />
-        {/* 상품 목록이 들어갈 위치 */}
-        <div id="product-list" />
+        <CategoryShortcuts />
+        <ProductList />
         <p>한칸살림 준비 중</p>
       </main>
     </>

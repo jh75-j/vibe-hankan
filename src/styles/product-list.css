@@ -1,0 +1,72 @@
+.products {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  color: #222;
+}
+
+.products-title {
+  margin: 0 0 20px;
+  font-size: 22px;
+  text-align: center;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-card {
+  overflow: hidden;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.product-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.product-info {
+  padding: 14px 16px;
+}
+
+.product-name {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  word-break: keep-all;
+}
+
+.product-price {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* 좁은 화면: 2열 */
+@media (max-width: 700px) {
+  .products {
+    padding: 28px 12px;
+  }
+
+  .products-title {
+    font-size: 18px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .product-info {
+    padding: 10px 12px;
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- 임시 상품 그림: 머그컵 -->
+  <rect width="400" height="400" fill="#fdf1dc"/>
+  <g fill="none" stroke="#2f4a40" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M140 155h100v65a35 35 0 0 1-35 35h-30a35 35 0 0 1-35-35z"/><path d="M240 170h12a24 24 0 0 1 0 48h-12M170 100v28M208 100v28"/></g>
+  <text x="200" y="340" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#2f4a40">머그컵</text>
+</svg>
