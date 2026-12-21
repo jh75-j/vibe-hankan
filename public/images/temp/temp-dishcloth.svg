@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- 임시 상품 그림: 행주 3장 -->
+  <rect width="400" height="400" fill="#fce8e3"/>
+  <g fill="none" stroke="#2f4a40" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M135 145h110v90H135zM155 235v20h110v-90h-20M135 175h110"/></g>
+  <text x="200" y="340" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#2f4a40">행주 3장</text>
+</svg>

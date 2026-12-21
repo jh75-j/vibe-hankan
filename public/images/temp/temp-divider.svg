@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- 임시 상품 그림: 서랍 칸막이 -->
+  <rect width="400" height="400" fill="#e6f4ed"/>
+  <g fill="none" stroke="#2f4a40" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M120 150h160v100H120zM173 150v100M227 150v100"/></g>
+  <text x="200" y="340" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#2f4a40">서랍 칸막이</text>
+</svg>

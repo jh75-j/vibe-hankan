@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- 임시 상품 그림: 메모지 세트 -->
+  <rect width="400" height="400" fill="#fdf1dc"/>
+  <g fill="none" stroke="#2f4a40" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M140 130h120v90l-35 35h-85zM260 220h-35v35M165 165h70M165 195h45"/></g>
+  <text x="200" y="340" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#2f4a40">메모지 세트</text>
+</svg>

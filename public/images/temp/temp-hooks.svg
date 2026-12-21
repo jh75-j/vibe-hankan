@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- 임시 상품 그림: 후크 4종 -->
+  <rect width="400" height="400" fill="#e6f4ed"/>
+  <g fill="none" stroke="#2f4a40" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M110 140h180M135 140v70a15 15 0 0 0 30 0M185 140v70a15 15 0 0 0 30 0M235 140v70a15 15 0 0 0 30 0"/></g>
+  <text x="200" y="340" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#2f4a40">후크 4종</text>
+</svg>

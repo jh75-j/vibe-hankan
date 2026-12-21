@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- 임시 상품 그림: 비누 받침 -->
+  <rect width="400" height="400" fill="#e4f1fa"/>
+  <g fill="none" stroke="#2f4a40" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M120 220h160l-18 36H138zM155 220v-25a18 18 0 0 1 18-18h54a18 18 0 0 1 18 18v25"/></g>
+  <text x="200" y="340" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#2f4a40">비누 받침</text>
+</svg>

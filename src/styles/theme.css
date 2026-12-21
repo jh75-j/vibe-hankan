@@ -19,4 +19,21 @@
   /* 글꼴 */
   --font-title: 'Gowun Dodum', sans-serif;
   --font-body: 'Noto Sans KR', sans-serif;
+
+  /* 글자 크기 */
+  --font-size-section: 22px;
+  --font-size-section-small: 18px;
+  --font-size-item: 16px;
+  --font-size-desc: 14px;
+  --font-size-small: 12px;
+
+  /* 간격과 크기 */
+  --space-xs: 8px;
+  --space-s: 12px;
+  --space-m: 16px;
+  --space-l: 20px;
+  --space-xl: 28px;
+  --space-xxl: 40px;
+  --radius-card: 12px;
+  --content-width: 1080px;
 }
