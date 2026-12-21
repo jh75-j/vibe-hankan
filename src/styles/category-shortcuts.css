@@ -1,21 +1,21 @@
 .shortcuts {
-  max-width: 1080px;
+  max-width: var(--content-width);
   margin: 0 auto;
-  padding: 40px 20px;
+  padding: var(--space-xxl) var(--space-l);
   color: var(--color-text);
 }
 
 .shortcuts-title {
   font-family: var(--font-title);
-  margin: 0 0 20px;
-  font-size: 22px;
+  margin: 0 0 var(--space-l);
+  font-size: var(--font-size-section);
   text-align: center;
 }
 
 .shortcuts-list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  gap: var(--space-m);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -25,14 +25,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-10);
   width: 100%;
   padding: 0;
   border: 0;
   background: none;
   color: inherit;
   font: inherit;
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   cursor: pointer;
 }
 
@@ -61,17 +61,17 @@
   stroke-linejoin: round;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   .shortcuts {
-    padding: 28px 12px;
+    padding: var(--space-xl) var(--space-s);
   }
 
   .shortcuts-title {
-    font-size: 18px;
+    font-size: var(--font-size-section-small);
   }
 
   .shortcuts-list {
-    gap: 8px;
+    gap: var(--space-xs);
   }
 
   .shortcuts-icon {

@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { utilMenu, categoryMenu } from '../data/menu.js'
 import '../styles/header.css'
 
@@ -31,8 +32,42 @@ const icons = [
 
 // 아직 화면이 없어서 메뉴와 아이콘은 눌러도 이동하지 않는 버튼으로 둔다.
 function Header() {
+  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef(null)
+  const closeButtonRef = useRef(null)
+
+  // 스크롤을 내리면 header 아래에 그림자를 보여 준다.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 0)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // 메뉴가 열려 있는 동안: 뒤 화면 스크롤을 막고, Esc 나 넓은 화면이 되면 닫는다.
+  useEffect(() => {
+    if (!menuOpen) return
+    const menuButton = menuButtonRef.current
+    const phone = window.matchMedia('(max-width: 767px)')
+    const onKeyDown = (event) => event.key === 'Escape' && setMenuOpen(false)
+    const onResize = () => !phone.matches && setMenuOpen(false)
+
+    document.body.style.overflow = 'hidden'
+    closeButtonRef.current.focus()
+    window.addEventListener('keydown', onKeyDown)
+    phone.addEventListener('change', onResize)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKeyDown)
+      phone.removeEventListener('change', onResize)
+      menuButton.focus()
+    }
+  }, [menuOpen])
+
   return (
-    <header className="header">
+    <>
+    <header className={scrolled ? 'header is-scrolled' : 'header'}>
       <div className="header-inner">
         <nav className="header-util" aria-label="유틸 메뉴">
           <ul>
@@ -72,10 +107,63 @@ function Header() {
                 </button>
               </li>
             ))}
+            {/* 햄버거 버튼: 휴대폰 화면에서만 보인다. */}
+            <li>
+              <button
+                ref={menuButtonRef}
+                type="button"
+                className="header-menu-button"
+                aria-label="메뉴 열기"
+                aria-expanded={menuOpen}
+                aria-controls="drawer"
+                onClick={() => setMenuOpen(true)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              </button>
+            </li>
           </ul>
         </div>
       </div>
     </header>
+
+    <div className={menuOpen ? 'drawer is-open' : 'drawer'} id="drawer">
+      {/* 어두운 바깥 부분을 누르면 닫힌다. */}
+      <div className="drawer-backdrop" onClick={() => setMenuOpen(false)} />
+      <div className="drawer-panel" role="dialog" aria-modal="true" aria-label="전체 메뉴">
+        <button
+          ref={closeButtonRef}
+          type="button"
+          className="drawer-close"
+          aria-label="메뉴 닫기"
+          onClick={() => setMenuOpen(false)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <nav aria-label="카테고리 메뉴">
+          <ul className="drawer-category">
+            {categoryMenu.map((name) => (
+              <li key={name}>
+                <button type="button">{name}</button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="유틸 메뉴">
+          <ul className="drawer-util">
+            {utilMenu.map((name) => (
+              <li key={name}>
+                <button type="button">{name}</button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </div>
+    </>
   )
 }
 

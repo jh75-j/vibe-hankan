@@ -9,7 +9,7 @@
 .footer-inner {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-l) var(--space-m);
+  padding: var(--space-xxl) var(--space-l);
   word-break: keep-all;
 }
 
@@ -55,9 +55,9 @@
 }
 
 /* 좁은 화면: 세로로 */
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   .footer-inner {
-    padding: var(--space-l) var(--space-s) var(--space-s);
+    padding: var(--space-xl) var(--space-s);
   }
 
   .footer-columns {

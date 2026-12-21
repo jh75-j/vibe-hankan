@@ -12,38 +12,38 @@
   align-items: flex-start;
   justify-content: center;
   box-sizing: border-box;
-  max-width: 1080px;
+  max-width: calc(var(--content-width) + var(--space-l) * 2); /* 좌우 여백을 뺀 글 폭이 다른 영역과 같게 */
   min-height: 360px;
   margin: 0 auto;
-  padding: 32px 20px;
+  padding: var(--space-xxl) var(--space-l);
 }
 
 .hero-title {
   font-family: var(--font-title);
   margin: 0;
-  font-size: 44px;
-  font-weight: 800;
+  font-size: var(--font-size-hero);
+  font-weight: var(--font-weight-heavy);
   line-height: 1.3;
   word-break: keep-all;
 }
 
 .hero-desc {
-  margin: 16px 0 24px;
-  font-size: 17px;
+  margin: var(--space-m) 0 var(--space-24);
+  font-size: var(--font-size-lead);
   line-height: 1.6;
   color: var(--color-text-sub);
   word-break: keep-all;
 }
 
 .hero-button {
-  padding: 14px 28px;
+  padding: var(--space-14) var(--space-xl);
   border: 0;
   border-radius: 999px;
   background: var(--color-primary);
   color: var(--color-on-primary);
   font: inherit;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: var(--font-size-item);
+  font-weight: var(--font-weight-bold);
   cursor: pointer;
 }
 
@@ -60,15 +60,22 @@
 
   .hero-inner {
     min-height: 0;
-    padding: 28px 12px 170px;
+    padding: var(--space-xl) var(--space-s) var(--hero-art-space);
   }
 
   .hero-title {
-    font-size: 32px;
+    font-size: var(--font-size-hero-small);
   }
 
   .hero-desc {
-    margin: 12px 0 18px;
-    font-size: 15px;
+    margin: var(--space-s) 0 var(--space-18);
+    font-size: var(--font-size-menu);
+  }
+}
+
+/* 중간 너비: 설명 글이 배경 그림과 겹치지 않게 줄을 바꾼다 */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .hero-desc {
+    max-width: 340px;
   }
 }

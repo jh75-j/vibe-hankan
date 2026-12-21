@@ -37,7 +37,7 @@
   line-height: 2em;
   border-radius: 50%;
   background: var(--color-secondary);
-  font-weight: 800;
+  font-weight: var(--font-weight-heavy);
 }
 
 .guide-step-title {
@@ -53,7 +53,7 @@
 }
 
 /* 좁은 화면: 세로로 (media query 의 폭에는 CSS 변수를 쓸 수 없다) */
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   .guide {
     padding: var(--space-xl) var(--space-s);
   }

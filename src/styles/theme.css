@@ -16,6 +16,10 @@
   --color-border: #e8e8e8;
   --color-on-primary: #fff; /* 주 색 위의 글자 */
 
+  /* 그림자와 어두운 가림막 */
+  --shadow-header: 0 4px 12px rgb(25 53 46 / 8%);
+  --color-overlay: rgb(25 53 46 / 45%);
+
   /* 글꼴 */
   --font-title: 'Gowun Dodum', sans-serif;
   --font-body: 'Noto Sans KR', sans-serif;
@@ -26,6 +30,17 @@
   --font-size-item: 16px;
   --font-size-desc: 14px;
   --font-size-small: 12px;
+  --font-size-tiny: 11px;
+  --font-size-menu: 15px;
+  --font-size-lead: 17px;
+  --font-size-logo-small: 19px;
+  --font-size-hero: 44px;
+  --font-size-hero-small: 32px;
+
+  /* 글자 굵기 */
+  --font-weight-medium: 600;
+  --font-weight-bold: 700;
+  --font-weight-heavy: 800;
 
   /* 간격과 크기 */
   --space-xs: 8px;
@@ -34,6 +49,16 @@
   --space-l: 20px;
   --space-xl: 28px;
   --space-xxl: 40px;
+  --space-2: 2px;
+  --space-6: 6px;
+  --space-10: 10px;
+  --space-14: 14px;
+  --space-18: 18px;
+  --space-24: 24px;
+  --space-26: 26px;
+  --space-32: 32px;
+  --hero-art-space: 170px; /* 좁은 화면에서 hero 그림이 보일 자리 */
   --radius-card: 12px;
   --content-width: 1080px;
+  --header-util-height: 28px;
 }
