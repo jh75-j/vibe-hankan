@@ -2,10 +2,11 @@
   max-width: 1080px;
   margin: 0 auto;
   padding: 40px 20px;
-  color: #222;
+  color: var(--color-text);
 }
 
 .shortcuts-title {
+  font-family: var(--font-title);
   margin: 0 0 20px;
   font-size: 22px;
   text-align: center;
@@ -42,12 +43,12 @@
   width: 88px;
   height: 88px;
   border-radius: 50%;
-  background: #eef7f2;
-  color: #0f8a5f;
+  background: var(--color-secondary);
+  color: var(--color-primary);
 }
 
 .shortcuts-item:hover .shortcuts-icon {
-  background: #dcefe5;
+  background: var(--color-secondary-dark);
 }
 
 .shortcuts-icon svg {

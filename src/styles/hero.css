@@ -1,9 +1,9 @@
 .hero {
-  background-color: #eef7f2;
+  background-color: var(--color-secondary);
   background-repeat: no-repeat;
   background-position: right center;
   background-size: cover;
-  color: #222;
+  color: var(--color-text);
 }
 
 .hero-inner {
@@ -19,6 +19,7 @@
 }
 
 .hero-title {
+  font-family: var(--font-title);
   margin: 0;
   font-size: 44px;
   font-weight: 800;
@@ -30,7 +31,7 @@
   margin: 16px 0 24px;
   font-size: 17px;
   line-height: 1.6;
-  color: #555;
+  color: var(--color-text-sub);
   word-break: keep-all;
 }
 
@@ -38,8 +39,8 @@
   padding: 14px 28px;
   border: 0;
   border-radius: 999px;
-  background: #0f8a5f;
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
   font: inherit;
   font-size: 16px;
   font-weight: 700;
@@ -47,7 +48,7 @@
 }
 
 .hero-button:hover {
-  background: #0c6f4c;
+  background: var(--color-primary-dark);
 }
 
 /* 좁은 화면: 글 아래에 배경 그림이 보이도록 자리를 비운다 */

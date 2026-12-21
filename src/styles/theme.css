@@ -1,0 +1,22 @@
+/* 사이트 전체에서 쓰는 색과 글꼴. 값은 여기에서만 바꾼다. (시안: 산뜻한 자취 마켓) */
+:root {
+  /* 시안 색 */
+  --color-primary: #27866f; /* 주 색 */
+  --color-secondary: #c9e9dd; /* 보조 색 */
+  --color-background: #f5faf7; /* 배경 */
+  --color-text: #19352e; /* 글자 */
+  --color-accent: #c34c32; /* 강조 */
+
+  /* 시안에 없어 따로 둔 색 */
+  --color-primary-dark: #1f6b59; /* 버튼에 마우스를 올렸을 때 */
+  --color-secondary-dark: #b4dfd0; /* 카테고리 원에 마우스를 올렸을 때 */
+  --color-surface: #fff; /* header, 상품 카드 바탕 */
+  --color-text-sub: #555;
+  --color-text-muted: #777;
+  --color-border: #e8e8e8;
+  --color-on-primary: #fff; /* 주 색 위의 글자 */
+
+  /* 글꼴 */
+  --font-title: 'Gowun Dodum', sans-serif;
+  --font-body: 'Noto Sans KR', sans-serif;
+}
