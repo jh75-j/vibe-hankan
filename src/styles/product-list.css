@@ -28,6 +28,23 @@
   background: var(--color-surface);
 }
 
+/* 카드 전체가 누르는 버튼이라, 버튼 기본 모양은 지운다 */
+.product-card-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.product-card-button:hover .product-name {
+  color: var(--color-primary);
+}
+
 .product-image {
   display: block;
   width: 100%;

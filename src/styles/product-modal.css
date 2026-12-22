@@ -1,0 +1,167 @@
+.product-modal {
+  box-sizing: border-box;
+  width: min(480px, calc(100% - var(--space-m) * 2));
+  max-height: calc(100dvh - var(--space-m) * 2);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.product-modal::backdrop {
+  background: var(--color-overlay);
+}
+
+/* X 버튼은 스크롤 영역 밖에 두어서, 내용이 길어도 항상 보인다 */
+.product-modal-close {
+  position: absolute;
+  top: var(--space-s);
+  right: var(--space-s);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0 0 2px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-hero-control);
+  color: var(--color-text);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.product-modal-close:hover {
+  background: var(--color-surface);
+}
+
+/* 내용이 길면 모달 안에서만 스크롤한다 */
+.product-modal-scroll {
+  max-height: calc(100dvh - var(--space-m) * 2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.product-modal-media {
+  position: relative;
+}
+
+.product-modal-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.product-modal-badges {
+  position: absolute;
+  top: var(--space-s);
+  left: var(--space-s);
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.badge {
+  padding: var(--space-6) var(--space-10);
+  border-radius: 999px;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-heavy);
+  line-height: 1;
+  color: var(--color-on-primary);
+}
+
+.badge-best {
+  background: var(--color-accent);
+}
+
+.badge-new {
+  background: var(--color-primary);
+}
+
+.badge-soldout {
+  background: var(--color-text);
+}
+
+.product-modal-body {
+  padding: var(--space-l);
+}
+
+.product-modal-category {
+  margin: 0 0 var(--space-6);
+  font-size: var(--font-size-desc);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.product-modal-name {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-heavy);
+  word-break: keep-all;
+}
+
+.product-modal-prices {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: var(--space-s) 0 0;
+}
+
+/* 정가에는 줄을 긋고 작게, 파는 가격(할인가)은 크게 */
+.product-modal-original {
+  font-size: var(--font-size-item);
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.product-modal-sale {
+  font-size: var(--font-size-hero-small);
+  font-weight: var(--font-weight-heavy);
+  color: var(--color-accent);
+}
+
+.product-modal-desc {
+  margin: var(--space-m) 0 0;
+  font-size: var(--font-size-item);
+  line-height: 1.6;
+  color: var(--color-text-sub);
+  word-break: keep-all;
+}
+
+.product-modal-stock {
+  margin: var(--space-s) 0 0;
+  font-size: var(--font-size-desc);
+  color: var(--color-text-muted);
+}
+
+.product-modal-stock.is-soldout {
+  font-weight: var(--font-weight-heavy);
+  color: var(--color-accent);
+}
+
+/* 휴대폰(767px 이하): 화면 폭에 맞추고, 내용이 길면 모달 안에서만 스크롤한다 */
+@media (max-width: 767px) {
+  .product-modal {
+    width: calc(100% - var(--space-s) * 2);
+    max-height: calc(100dvh - var(--space-s) * 2);
+  }
+
+  .product-modal-scroll {
+    max-height: calc(100dvh - var(--space-s) * 2);
+  }
+
+  .product-modal-body {
+    padding: var(--space-m);
+  }
+
+  .product-modal-sale {
+    font-size: var(--font-size-section);
+  }
+}
