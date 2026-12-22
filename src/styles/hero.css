@@ -1,10 +1,37 @@
 .hero {
   position: relative;
+  overflow: hidden;
+  color: var(--color-text);
+}
+
+/* 장을 같은 자리에 겹쳐 두고, 지금 장만 0.6초 동안 서서히 나타나게 한다 */
+.hero-track {
+  display: grid;
+}
+
+.hero-slide {
+  grid-area: 1 / 1;
+  min-width: 0;
   background-color: var(--color-secondary);
   background-repeat: no-repeat;
   background-position: right center;
   background-size: cover;
-  color: var(--color-text);
+  opacity: 0;
+  visibility: hidden; /* 안 보이는 장의 버튼은 누르지 못하게 */
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease, visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide,
+  .hero-slide.is-active {
+    transition: none;
+  }
 }
 
 .hero-inner {
@@ -52,6 +79,37 @@
   background: var(--color-primary-dark);
 }
 
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0 0 4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-hero-control);
+  color: var(--color-text);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.hero-arrow:hover {
+  background: var(--color-surface);
+}
+
+.hero-prev {
+  left: var(--space-m);
+}
+
+.hero-next {
+  right: var(--space-m);
+}
+
 .hero-dots {
   position: absolute;
   left: 0;
@@ -79,9 +137,9 @@
 
 /* 좁은 화면: 글 아래에 배경 그림이 보이도록 자리를 비운다 */
 @media (max-width: 900px) {
-  .hero {
-    background-position: right bottom;
-    background-size: auto 160px;
+  .hero-slide {
+    background-position: right bottom; /* 가구와 소품이 있는 오른쪽 아래가 잘리지 않게 */
+    background-size: cover;
   }
 
   .hero-inner {
@@ -96,6 +154,13 @@
   .hero-desc {
     margin: var(--space-s) 0 var(--space-18);
     font-size: var(--font-size-menu);
+  }
+}
+
+/* 휴대폰(767px 이하): 이전/다음 버튼은 숨기고 손가락으로 밀어 넘긴다 */
+@media (max-width: 767px) {
+  .hero-arrow {
+    display: none;
   }
 }
 

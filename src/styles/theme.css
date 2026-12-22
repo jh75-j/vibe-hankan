@@ -19,6 +19,7 @@
   /* 그림자와 어두운 가림막 */
   --shadow-header: 0 4px 12px rgb(25 53 46 / 8%);
   --color-overlay: rgb(25 53 46 / 45%);
+  --color-hero-control: rgb(255 255 255 / 70%); /* hero 이전/다음 버튼 바탕 */
 
   /* 글꼴 */
   --font-title: 'Gowun Dodum', sans-serif;
