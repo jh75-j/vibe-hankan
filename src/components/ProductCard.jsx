@@ -1,6 +1,6 @@
-function ProductCard({ name, price, image }) {
+function ProductCard({ id, name, price }) {
   // 배포 주소(base)에서도 보이도록 BASE_URL 을 붙인다.
-  const src = `${import.meta.env.BASE_URL}images/${image}`
+  const src = `${import.meta.env.BASE_URL}images/products/${id}.png`
 
   return (
     <li className="product-card">
