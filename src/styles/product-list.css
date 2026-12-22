@@ -33,6 +33,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1;
+  object-fit: cover; /* 비율이 달라도 찌그러지지 않게 */
 }
 
 .product-info {
