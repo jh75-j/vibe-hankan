@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { newProducts, productImage, products as bestProducts } from '../data/products.js'
+import { productImage } from '../data/products.js'
 import '../styles/product-modal.css'
 
 const won = (n) => `${n.toLocaleString('ko-KR')}원`
@@ -9,10 +9,8 @@ const won = (n) => `${n.toLocaleString('ko-KR')}원`
 function ProductModal({ product, onClose }) {
   const dialogRef = useRef(null)
   const closeRef = useRef(null)
-  const { id, name, category, price, salePrice, desc, stock } = product
+  const { name, category, price, salePrice, image, desc, stock, isNew, isBest } = product
 
-  const isBest = bestProducts.some((p) => p.id === id)
-  const isNew = newProducts.some((p) => p.id === id)
   const soldOut = stock === 0
 
   useEffect(() => {
@@ -46,7 +44,7 @@ function ProductModal({ product, onClose }) {
 
       <div className="product-modal-scroll">
         <div className="product-modal-media">
-          <img className="product-modal-image" src={productImage(id)} alt={name} width="400" height="400" />
+          <img className="product-modal-image" src={productImage(image)} alt={name} width="400" height="400" />
           <div className="product-modal-badges">
             {isBest && <span className="badge badge-best">BEST</span>}
             {isNew && <span className="badge badge-new">NEW</span>}
