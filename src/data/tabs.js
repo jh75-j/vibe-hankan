@@ -16,9 +16,11 @@ export const productTabs = [
   { id: 'new', label: '신상품', items: newProducts },
 ]
 
-// 메뉴 이름으로 이동할 주소를 만든다. 해당하는 tab 이 없으면 null (예: '1,000원 코너')
+// 메뉴 이름으로 이동할 주소를 만든다.
 export function productsPath(label) {
+  // '1,000원 코너'는 tab 이 아니라 '전체' tab 에서 가격대를 고른 상태다.
+  if (label === '1,000원 코너') return '/products?price=1000'
+
   const tab = productTabs.find((t) => t.label === label)
-  if (!tab) return null
   return tab.id === 'all' ? '/products' : `/products?tab=${tab.id}`
 }

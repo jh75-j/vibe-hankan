@@ -1,4 +1,4 @@
-/* 상품 목록 화면의 tab, 검색창, 결과 개수, 정렬. 제목과 card 격자는 product-list.css 를 쓴다 */
+/* 상품 목록 화면의 tab, 검색창, 가격대, 결과 개수, 정렬. 제목과 card 격자는 product-list.css 를 쓴다 */
 .products-tabs {
   display: flex;
   justify-content: safe center; /* 넘치면 왼쪽부터 보여서 첫 tab 이 잘리지 않는다 */
@@ -34,10 +34,53 @@
 }
 
 /* 글자를 16px 로 둬서 휴대폰에서 누를 때 화면이 확대되지 않게 한다 */
+/* 검색창과 가격대 버튼: 넓으면 한 줄, 좁으면 가격대가 아랫줄로 내려간다 */
+.products-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-s);
+  margin-top: var(--space-s);
+}
+
 .products-search {
   position: relative;
+  flex: 1 1 260px;
   max-width: 400px;
-  margin: var(--space-s) auto 0;
+}
+
+.products-prices {
+  display: flex;
+  justify-content: safe center; /* 넘치면 왼쪽부터 보여서 첫 버튼이 잘리지 않는다 */
+  gap: var(--space-6);
+  max-width: 100%;
+  overflow-x: auto; /* 휴대폰: 옆으로 밀어서 보기 */
+  padding: var(--space-2);
+  scrollbar-width: none;
+}
+
+.products-price-button {
+  padding: var(--space-xs) var(--space-s);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-desc);
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.products-price-button:hover {
+  border-color: var(--color-primary);
+}
+
+.products-price-button[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .products-search-input {
@@ -111,4 +154,19 @@
   padding: var(--space-xxl) 0;
   text-align: center;
   color: var(--color-text-muted);
+}
+
+.products-reset {
+  padding: var(--space-10) var(--space-l);
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.products-reset:hover {
+  background: var(--color-primary-dark);
 }

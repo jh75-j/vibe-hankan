@@ -32,11 +32,8 @@ const icons = [
   },
 ]
 
-// 카테고리 메뉴 하나. 갈 tab 이 있으면 상품 목록으로 가는 링크, 없으면(1,000원 코너) 버튼.
+// 카테고리 메뉴 하나. 상품 목록으로 가는 링크다.
 function CategoryItem({ name, onSelect }) {
-  const to = productsPath(name)
-  if (!to) return <button type="button">{name}</button>
-
   // 같은 화면에서 다시 눌러도 맨 위부터 보이게 한다.
   function onClick() {
     window.scrollTo(0, 0)
@@ -44,7 +41,7 @@ function CategoryItem({ name, onSelect }) {
   }
 
   return (
-    <Link to={to} onClick={onClick}>
+    <Link to={productsPath(name)} onClick={onClick}>
       {name}
     </Link>
   )
