@@ -1,4 +1,4 @@
-/* 상품 목록 화면의 tab, 결과 개수, 정렬. 제목과 card 격자는 product-list.css 를 쓴다 */
+/* 상품 목록 화면의 tab, 검색창, 결과 개수, 정렬. 제목과 card 격자는 product-list.css 를 쓴다 */
 .products-tabs {
   display: flex;
   justify-content: safe center; /* 넘치면 왼쪽부터 보여서 첫 tab 이 잘리지 않는다 */
@@ -31,6 +31,53 @@
   border-color: var(--color-primary);
   background: var(--color-primary);
   color: var(--color-on-primary);
+}
+
+/* 글자를 16px 로 둬서 휴대폰에서 누를 때 화면이 확대되지 않게 한다 */
+.products-search {
+  position: relative;
+  max-width: 400px;
+  margin: var(--space-s) auto 0;
+}
+
+.products-search-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-10) var(--space-xxl) var(--space-10) var(--space-l); /* 오른쪽은 X 버튼 자리 */
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-item);
+}
+
+.products-search-input:focus {
+  border-color: var(--color-primary);
+}
+
+/* 브라우저가 기본으로 넣는 X 는 숨기고, 모든 브라우저에서 같은 X 버튼을 쓴다 */
+.products-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.products-search-clear {
+  position: absolute;
+  top: 0;
+  right: var(--space-xs);
+  bottom: 0;
+  width: var(--space-32);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--font-size-section);
+  cursor: pointer;
+}
+
+.products-search-clear:hover {
+  color: var(--color-text);
 }
 
 /* card 격자 바로 위 한 줄: 왼쪽 결과 개수, 오른쪽 정렬 */

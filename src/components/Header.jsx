@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { utilMenu, categoryMenu } from '../data/menu.js'
 import { productsPath } from '../data/tabs.js'
 import '../styles/header.css'
@@ -50,12 +50,21 @@ function CategoryItem({ name, onSelect }) {
   )
 }
 
-// 유틸 메뉴와 아이콘은 아직 화면이 없어서 눌러도 이동하지 않는 버튼으로 둔다.
+// 유틸 메뉴와 찜·장바구니 아이콘은 아직 화면이 없어서 눌러도 이동하지 않는 버튼으로 둔다.
 function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef(null)
   const closeButtonRef = useRef(null)
+  const navigate = useNavigate()
+
+  // 검색 아이콘: 상품 목록의 검색창으로 간다. 이미 그 화면이면 고른 tab 과 정렬을 둔 채 초점만 옮긴다.
+  function goSearch() {
+    window.scrollTo(0, 0)
+    const input = document.getElementById('product-search')
+    if (input) input.focus()
+    else navigate('/products', { state: { focusSearch: true } })
+  }
 
   // 스크롤을 내리면 header 아래에 그림자를 보여 준다.
   useEffect(() => {
@@ -121,6 +130,7 @@ function Header() {
                   type="button"
                   aria-label={count === undefined ? label : `${label} ${count}개`}
                   title={label}
+                  onClick={label === '검색' ? goSearch : undefined}
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     {shape}

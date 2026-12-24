@@ -1,8 +1,11 @@
-import { useEffect, useRef } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import ProductGrid from '../components/ProductGrid.jsx'
 import { productTabs } from '../data/tabs.js'
 import '../styles/products-page.css'
+
+// 검색할 때는 띄어쓰기와 영문 대소문자를 따지지 않는다.
+const normalize = (text) => text.replace(/\s/g, '').toLowerCase()
 
 // 파는 가격. 할인 중이면 할인가로 비교한다.
 const sellPrice = (product) => product.salePrice ?? product.price
@@ -24,8 +27,30 @@ function Products() {
   const tab = productTabs.find((t) => t.id === params.get('tab')) ?? productTabs[0]
   const sort = sortOptions.find((o) => o.id === params.get('sort')) ?? sortOptions[0]
   // toSorted 는 원래 목록을 바꾸지 않고 정렬한 새 목록을 만든다.
-  const items = sort.compare ? tab.items.toSorted(sort.compare) : tab.items
+  const [query, setQuery] = useState('') // 검색창에 쓴 글자
+  const keyword = normalize(query)
+  const searchRef = useRef(null)
+
+  // X 버튼: 검색어를 지우고 바로 다시 쓸 수 있게 검색창으로 초점을 옮긴다.
+  function clearQuery() {
+    setQuery('')
+    searchRef.current.focus()
+  }
+  // 고른 tab 안에서 상품명으로 찾고, 그 결과를 정렬한다.
+  const found = keyword ? tab.items.filter((product) => normalize(product.name).includes(keyword)) : tab.items
+  const items = sort.compare ? found.toSorted(sort.compare) : found
   const tabsRef = useRef(null)
+  const location = useLocation()
+
+  // GNB 검색 아이콘으로 들어오면 검색창에서 바로 입력할 수 있게 한다.
+  // 표시는 한 번 쓰고 지워서, 새로고침이나 뒤로 가기 때 다시 초점이 가지 않게 한다.
+  useEffect(() => {
+    if (!location.state?.focusSearch) return
+    searchRef.current.focus()
+    setParams(params, { replace: true, state: null })
+    // 화면에 들어오거나 아이콘을 누를 때마다 한 번만 확인하면 된다.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.key])
 
   // tab 과 정렬을 주소에 남긴다. 기본값은 주소에 쓰지 않는다.
   function changeParams(tabId, sortId, options) {
@@ -66,9 +91,27 @@ function Products() {
           ))}
         </ul>
 
+        <div className="products-search">
+          <input
+            id="product-search"
+            ref={searchRef}
+            type="search"
+            className="products-search-input"
+            aria-label="상품 검색"
+            placeholder="상품명을 입력하세요"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          {query && (
+            <button type="button" className="products-search-clear" aria-label="검색어 지우기" onClick={clearQuery}>
+              ×
+            </button>
+          )}
+        </div>
+
         <div className="products-toolbar">
           <p className="products-count" role="status">
-            {tab.label} {tab.items.length}개
+            {keyword ? `${tab.label} · ${query.trim()}` : tab.label} {items.length}개
           </p>
           <select
             className="products-sort"
@@ -88,7 +131,7 @@ function Products() {
           // key: tab 을 바꾸면 열려 있던 모달 상태를 비운다.
           <ProductGrid key={tab.id} items={items} />
         ) : (
-          <p className="products-empty">준비 중인 상품입니다</p>
+          <p className="products-empty">{tab.items.length > 0 ? '검색 결과가 없습니다.' : '준비 중인 상품입니다'}</p>
         )}
       </section>
     </main>
