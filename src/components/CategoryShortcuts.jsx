@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom'
 import { categories } from '../data/categories.js'
+import { productsPath } from '../data/tabs.js'
 import '../styles/category-shortcuts.css'
 
 // 카테고리 이름별 아이콘 그림
@@ -38,15 +40,14 @@ function CategoryShortcuts() {
       <ul className="shortcuts-list">
         {categories.map((name) => (
           <li key={name}>
-            {/* 상품 목록 화면이 아직 없어서 눌러도 이동하지 않는다. */}
-            <button type="button" className="shortcuts-item">
+            <Link to={productsPath(name)} className="shortcuts-item">
               <span className="shortcuts-icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   {icons[name]}
                 </svg>
               </span>
               {name}
-            </button>
+            </Link>
           </li>
         ))}
       </ul>

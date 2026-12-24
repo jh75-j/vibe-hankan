@@ -33,6 +33,7 @@
   color: inherit;
   font: inherit;
   font-weight: var(--font-weight-medium);
+  text-decoration: none;
   cursor: pointer;
 }
 

@@ -53,6 +53,20 @@
   object-fit: cover; /* 비율이 달라도 찌그러지지 않게 */
 }
 
+.product-media {
+  position: relative;
+}
+
+/* 뱃지 모양(.badge)은 product-modal.css 와 같이 쓴다 */
+.product-badges {
+  position: absolute;
+  top: var(--space-xs);
+  left: var(--space-xs);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
 .product-info {
   padding: var(--space-14) var(--space-m);
 }
@@ -65,10 +79,29 @@
 }
 
 .product-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-6);
   margin: 0;
   font-size: var(--font-size-section-small);
   font-weight: var(--font-weight-heavy);
   color: var(--color-accent);
+}
+
+/* 할인 중: 정가는 작고 흐리게 줄을 긋고, 할인가는 크게. 좁으면 다음 줄로 넘긴다 */
+.product-original {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-muted);
+}
+
+.product-sale {
+  font-weight: var(--font-weight-heavy);
+}
+
+.product-rate {
+  font-size: var(--font-size-small);
 }
 
 /* 좁은 화면: 2열 */

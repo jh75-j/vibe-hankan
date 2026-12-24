@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { utilMenu, categoryMenu } from '../data/menu.js'
+import { productsPath } from '../data/tabs.js'
 import '../styles/header.css'
 
 // count 가 있는 아이콘(찜, 장바구니)은 옆에 작은 숫자를 보여 준다.
@@ -30,7 +32,25 @@ const icons = [
   },
 ]
 
-// 아직 화면이 없어서 메뉴와 아이콘은 눌러도 이동하지 않는 버튼으로 둔다.
+// 카테고리 메뉴 하나. 갈 tab 이 있으면 상품 목록으로 가는 링크, 없으면(1,000원 코너) 버튼.
+function CategoryItem({ name, onSelect }) {
+  const to = productsPath(name)
+  if (!to) return <button type="button">{name}</button>
+
+  // 같은 화면에서 다시 눌러도 맨 위부터 보이게 한다.
+  function onClick() {
+    window.scrollTo(0, 0)
+    onSelect?.()
+  }
+
+  return (
+    <Link to={to} onClick={onClick}>
+      {name}
+    </Link>
+  )
+}
+
+// 유틸 메뉴와 아이콘은 아직 화면이 없어서 눌러도 이동하지 않는 버튼으로 둔다.
 function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -80,13 +100,15 @@ function Header() {
         </nav>
 
         <div className="header-main">
-          <span className="header-logo">한칸살림</span>
+          <Link to="/" className="header-logo" onClick={() => window.scrollTo(0, 0)}>
+            한칸살림
+          </Link>
 
           <nav className="header-category" aria-label="카테고리 메뉴">
             <ul>
               {categoryMenu.map((name) => (
                 <li key={name}>
-                  <button type="button">{name}</button>
+                  <CategoryItem name={name} />
                 </li>
               ))}
             </ul>
@@ -147,7 +169,7 @@ function Header() {
           <ul className="drawer-category">
             {categoryMenu.map((name) => (
               <li key={name}>
-                <button type="button">{name}</button>
+                <CategoryItem name={name} onSelect={() => setMenuOpen(false)} />
               </li>
             ))}
           </ul>

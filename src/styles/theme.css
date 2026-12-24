@@ -39,6 +39,7 @@
   --font-size-hero-small: 32px;
 
   /* 글자 굵기 */
+  --font-weight-normal: 400;
   --font-weight-medium: 600;
   --font-weight-bold: 700;
   --font-weight-heavy: 800;
