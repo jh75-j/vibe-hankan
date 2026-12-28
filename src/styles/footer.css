@@ -57,7 +57,7 @@
 /* 좁은 화면: 세로로 */
 @media (max-width: 900px) {
   .footer-inner {
-    padding: var(--space-xl) var(--space-s);
+    padding: var(--space-xl) var(--space-l);
   }
 
   .footer-columns {

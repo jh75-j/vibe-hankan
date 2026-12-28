@@ -10,6 +10,7 @@
   /* 시안에 없어 따로 둔 색 */
   --color-primary-dark: #1f6b59; /* 버튼에 마우스를 올렸을 때 */
   --color-secondary-dark: #b4dfd0; /* 카테고리 원에 마우스를 올렸을 때 */
+  --color-secondary-light: color-mix(in srgb, var(--color-secondary) 35%, var(--color-surface)); /* 이용 안내 바탕 */
   --color-surface: #fff; /* header, 상품 카드 바탕 */
   --color-text-sub: #555;
   --color-text-muted: #777;
@@ -52,6 +53,8 @@
   --space-l: 20px;
   --space-xl: 28px;
   --space-xxl: 40px;
+  --space-section: 80px; /* 메인 섹션 위아래 간격 */
+  --space-section-small: 48px; /* 휴대폰 */
   --space-2: 2px;
   --space-6: 6px;
   --space-10: 10px;
@@ -62,6 +65,6 @@
   --space-32: 32px;
   --hero-art-space: 170px; /* 좁은 화면에서 hero 그림이 보일 자리 */
   --radius-card: 12px;
-  --content-width: 1080px;
+  --content-width: 1200px;
   --header-util-height: 28px;
 }

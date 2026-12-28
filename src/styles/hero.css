@@ -144,7 +144,7 @@
 
   .hero-inner {
     min-height: 0;
-    padding: var(--space-xl) var(--space-s) var(--hero-art-space);
+    padding: var(--space-xl) var(--space-l) var(--hero-art-space);
   }
 
   .hero-title {
@@ -168,5 +168,14 @@
 @media (min-width: 901px) and (max-width: 1100px) {
   .hero-desc {
     max-width: 340px;
+  }
+}
+
+/* 화면이 본문보다 많이 넓지 않으면 화살표가 글을 가리므로 아래 모서리로 내린다 */
+@media (max-width: 1350px) {
+  .hero-arrow {
+    top: auto;
+    bottom: var(--space-m);
+    transform: none;
   }
 }

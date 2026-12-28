@@ -55,7 +55,7 @@
 /* 좁은 화면: 세로로 (media query 의 폭에는 CSS 변수를 쓸 수 없다) */
 @media (max-width: 900px) {
   .guide {
-    padding: var(--space-xl) var(--space-s);
+    padding: var(--space-xl) var(--space-l);
   }
 
   .guide-title {

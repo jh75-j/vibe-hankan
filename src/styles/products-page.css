@@ -46,8 +46,7 @@
 
 .products-search {
   position: relative;
-  flex: 1 1 260px;
-  max-width: 400px;
+  flex: 0 0 320px;
 }
 
 .products-prices {
@@ -183,5 +182,12 @@
 @media (max-width: 900px) {
   .products.products-page {
     padding-top: var(--space-m);
+  }
+}
+
+/* 휴대폰: 검색창은 한 줄 전체 */
+@media (max-width: 767px) {
+  .products-search {
+    flex-basis: 100%;
   }
 }

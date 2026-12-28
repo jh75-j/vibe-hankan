@@ -1,0 +1,38 @@
+/* 메인 화면의 섹션 간격과 배경. 위아래 간격은 모두 같게 한다 */
+.home > .shortcuts,
+.home > .products,
+.home > .guide {
+  padding-top: var(--space-section);
+  padding-bottom: var(--space-section);
+}
+
+/* 섹션 제목과 내용 사이 */
+.home .shortcuts-title,
+.home .products-title,
+.home .guide-title {
+  margin-bottom: var(--space-24);
+}
+
+/* 섹션 폭(1080px)은 그대로 두고 배경만 화면 양끝까지 칠한다 */
+.home > .shortcuts,
+.home > #new-products {
+  background: var(--color-surface);
+  box-shadow: 0 0 0 100vmax var(--color-surface);
+  clip-path: inset(0 -100vmax);
+}
+
+.home > .guide {
+  background: var(--color-secondary-light);
+  box-shadow: 0 0 0 100vmax var(--color-secondary-light);
+  clip-path: inset(0 -100vmax);
+}
+
+/* 휴대폰 */
+@media (max-width: 767px) {
+  .home > .shortcuts,
+  .home > .products,
+  .home > .guide {
+    padding-top: var(--space-section-small);
+    padding-bottom: var(--space-section-small);
+  }
+}

@@ -65,7 +65,7 @@
 
 @media (max-width: 900px) {
   .shortcuts {
-    padding: var(--space-xl) var(--space-s);
+    padding: var(--space-xl) var(--space-l);
   }
 
   .shortcuts-title {

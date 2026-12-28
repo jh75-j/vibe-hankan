@@ -143,7 +143,7 @@ html {
 /* 좁은 화면: 카테고리를 아랫줄로 내리고, 넘치면 줄을 바꾼다 */
 @media (max-width: 900px) {
   .header-inner {
-    padding: 0 var(--space-s);
+    padding: 0 var(--space-l);
   }
 
   .header-util ul {
