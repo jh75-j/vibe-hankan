@@ -10,8 +10,11 @@
   /* 시안에 없어 따로 둔 색 */
   --color-primary-dark: #1f6b59; /* 버튼에 마우스를 올렸을 때 */
   --color-secondary-dark: #b4dfd0; /* 카테고리 원에 마우스를 올렸을 때 */
-  --color-secondary-light: color-mix(in srgb, var(--color-secondary) 35%, var(--color-surface)); /* 이용 안내 바탕 */
+  --color-secondary-light: color-mix(in srgb, var(--color-secondary) 35%, var(--color-surface)); /* 메인 섹션 바탕 */
   --color-surface: #fff; /* header, 상품 카드 바탕 */
+  --color-footer-background: var(--color-text); /* footer 바탕 */
+  --color-footer-text: var(--color-background);
+  --color-footer-text-muted: color-mix(in srgb, var(--color-background) 70%, var(--color-text));
   --color-text-sub: #555;
   --color-text-muted: #777;
   --color-border: #e8e8e8;

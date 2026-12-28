@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { utilMenu, categoryMenu } from '../data/menu.js'
-import { productsPath } from '../data/tabs.js'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { utilMenu, utilPaths, categoryMenu } from '../data/menu.js'
+import { productTabs, productsPath } from '../data/tabs.js'
 import { useWishlist } from './wishlist.js'
 import '../styles/header.css'
 
@@ -34,7 +34,7 @@ const icons = [
 ]
 
 // 카테고리 메뉴 하나. 상품 목록으로 가는 링크다.
-function CategoryItem({ name, onSelect }) {
+function CategoryItem({ name, active, onSelect }) {
   // 같은 화면에서 다시 눌러도 맨 위부터 보이게 한다.
   function onClick() {
     window.scrollTo(0, 0)
@@ -42,13 +42,58 @@ function CategoryItem({ name, onSelect }) {
   }
 
   return (
-    <Link to={productsPath(name)} onClick={onClick}>
+    <Link to={productsPath(name)} onClick={onClick} aria-current={active ? 'page' : undefined}>
       {name}
     </Link>
   )
 }
 
-// 유틸 메뉴와 찜·장바구니 아이콘은 아직 화면이 없어서 눌러도 이동하지 않는 버튼으로 둔다.
+// 지금 화면에 해당하는 카테고리 메뉴 이름. 상품 목록이 아니면 없다.
+function activeCategory({ pathname, search }) {
+  if (pathname !== '/products') return null
+
+  const params = new URLSearchParams(search)
+  const tab = productTabs.find((t) => t.id === params.get('tab')) ?? productTabs[0]
+  // '전체' tab 에서 1,000원 가격대를 고른 상태는 '1,000원 코너'다.
+  if (tab.id === 'all' && params.get('price') === '1000') return '1,000원 코너'
+  return tab.label
+}
+
+// footer 의 고객센터로 화면을 내린다. 주소는 바꾸지 않는다.
+function goCustomerCenter() {
+  const title = document.getElementById('customer-center')
+  title.focus({ preventScroll: true })
+  title.scrollIntoView()
+}
+
+// 유틸 메뉴 하나. 화면이 있으면 링크, '고객센터'는 footer 로 내려가는 버튼이다.
+function UtilItem({ name, onSelect }) {
+  const { pathname } = useLocation()
+  const path = utilPaths[name]
+
+  if (!path) {
+    function onClick() {
+      onSelect?.()
+      // 휴대폰 메뉴가 닫힌 뒤에 내려간다.
+      setTimeout(goCustomerCenter)
+    }
+    return (
+      <button type="button" onClick={onClick}>
+        {name}
+      </button>
+    )
+  }
+
+  return (
+    <Link to={path} onClick={onSelect} aria-current={pathname === path ? 'page' : undefined}>
+      {name}
+    </Link>
+  )
+}
+
+// 화면으로 이동하는 아이콘의 주소
+const iconPaths = { 찜: '/mypage', 장바구니: '/cart' }
+
 function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -56,6 +101,7 @@ function Header() {
   const closeButtonRef = useRef(null)
   const navigate = useNavigate()
   const wishCount = useWishlist().length
+  const currentCategory = activeCategory(useLocation())
 
   // 검색 아이콘: 상품 목록의 검색창으로 간다. 이미 그 화면이면 고른 tab 과 정렬을 둔 채 초점만 옮긴다.
   function goSearch() {
@@ -101,7 +147,7 @@ function Header() {
           <ul>
             {utilMenu.map((name) => (
               <li key={name}>
-                <button type="button">{name}</button>
+                <UtilItem name={name} onSelect={() => setMenuOpen(false)} />
               </li>
             ))}
           </ul>
@@ -116,7 +162,7 @@ function Header() {
             <ul>
               {categoryMenu.map((name) => (
                 <li key={name}>
-                  <CategoryItem name={name} />
+                  <CategoryItem name={name} active={name === currentCategory} />
                 </li>
               ))}
             </ul>
@@ -132,7 +178,7 @@ function Header() {
                     type="button"
                     aria-label={count === undefined ? label : `${label} ${count}개`}
                     title={label}
-                    onClick={label === '검색' ? goSearch : undefined}
+                    onClick={label === '검색' ? goSearch : () => navigate(iconPaths[label])}
                   >
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       {shape}
@@ -182,7 +228,7 @@ function Header() {
           <ul className="drawer-category">
             {categoryMenu.map((name) => (
               <li key={name}>
-                <CategoryItem name={name} onSelect={() => setMenuOpen(false)} />
+                <CategoryItem name={name} active={name === currentCategory} onSelect={() => setMenuOpen(false)} />
               </li>
             ))}
           </ul>
@@ -191,7 +237,7 @@ function Header() {
           <ul className="drawer-util">
             {utilMenu.map((name) => (
               <li key={name}>
-                <button type="button">{name}</button>
+                <UtilItem name={name} onSelect={() => setMenuOpen(false)} />
               </li>
             ))}
           </ul>

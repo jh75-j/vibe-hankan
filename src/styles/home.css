@@ -13,17 +13,23 @@
   margin-bottom: var(--space-24);
 }
 
-/* 섹션 폭(1080px)은 그대로 두고 배경만 화면 양끝까지 칠한다 */
+/* 섹션 폭(--content-width)은 그대로 두고 배경만 화면 양끝까지 칠한다 */
 .home > .shortcuts,
 .home > #new-products {
+  background: var(--color-secondary-light);
+  box-shadow: 0 0 0 100vmax var(--color-secondary-light);
+  clip-path: inset(0 -100vmax);
+}
+
+.home > #product-list {
   background: var(--color-surface);
   box-shadow: 0 0 0 100vmax var(--color-surface);
   clip-path: inset(0 -100vmax);
 }
 
 .home > .guide {
-  background: var(--color-secondary-light);
-  box-shadow: 0 0 0 100vmax var(--color-secondary-light);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 100vmax var(--color-surface);
   clip-path: inset(0 -100vmax);
 }
 
