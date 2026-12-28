@@ -8,7 +8,7 @@
 .shortcuts-title {
   font-family: var(--font-title);
   margin: 0 0 var(--space-l);
-  font-size: var(--font-size-section);
+  font-size: var(--font-size-section-title);
   text-align: center;
 }
 
@@ -16,7 +16,8 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--space-m);
-  margin: 0;
+  max-width: 620px;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
 }

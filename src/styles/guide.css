@@ -9,7 +9,7 @@
 .guide-title {
   margin: 0 0 var(--space-l);
   font-family: var(--font-title);
-  font-size: var(--font-size-section);
+  font-size: var(--font-size-section-title);
   text-align: center;
 }
 

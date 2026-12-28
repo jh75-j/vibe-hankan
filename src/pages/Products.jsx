@@ -93,7 +93,7 @@ function Products() {
 
   return (
     <main>
-      <section className="products" aria-labelledby="products-page-title">
+      <section className="products products-page" aria-labelledby="products-page-title">
         <h1 id="products-page-title" className="products-title">
           전체 상품
         </h1>

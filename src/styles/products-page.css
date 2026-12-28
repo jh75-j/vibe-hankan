@@ -5,7 +5,7 @@
   gap: var(--space-xs);
   overflow-x: auto; /* 휴대폰: 옆으로 밀어서 보기 */
   margin: 0;
-  padding: var(--space-6) var(--space-2);
+  padding: 4px var(--space-2);
   list-style: none;
   scrollbar-width: none;
 }
@@ -41,7 +41,7 @@
   justify-content: center;
   align-items: center;
   gap: var(--space-s);
-  margin-top: var(--space-s);
+  margin-top: var(--space-xs);
 }
 
 .products-search {
@@ -129,7 +129,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-s);
-  margin: var(--space-s) 0 var(--space-m);
+  margin: var(--space-xs) 0 var(--space-s);
 }
 
 .products-sort {
@@ -169,4 +169,19 @@
 
 .products-reset:hover {
   background: var(--color-primary-dark);
+}
+
+/* 상품 목록 화면만: card 가 빨리 보이게 제목 위아래 간격을 줄인다 */
+.products.products-page {
+  padding-top: var(--space-24);
+}
+
+.products-page .products-title {
+  margin-bottom: var(--space-s);
+}
+
+@media (max-width: 900px) {
+  .products.products-page {
+    padding-top: var(--space-m);
+  }
 }

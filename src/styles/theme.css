@@ -27,6 +27,7 @@
 
   /* 글자 크기 */
   --font-size-section: 22px;
+  --font-size-section-title: 28px; /* PC 섹션 제목 */
   --font-size-section-small: 18px;
   --font-size-item: 16px;
   --font-size-desc: 14px;

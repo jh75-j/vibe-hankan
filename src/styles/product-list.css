@@ -8,7 +8,7 @@
 .products-title {
   font-family: var(--font-title);
   margin: 0 0 var(--space-l);
-  font-size: var(--font-size-section);
+  font-size: var(--font-size-section-title);
   text-align: center;
 }
 
@@ -171,4 +171,15 @@
 
 .product-wish[aria-pressed='true'] svg {
   fill: currentColor;
+}
+
+/* 휴대폰: card 글자를 작게 */
+@media (max-width: 767px) {
+  .product-name {
+    font-size: var(--font-size-desc);
+  }
+
+  .product-price {
+    font-size: var(--font-size-item);
+  }
 }
