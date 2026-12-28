@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { utilMenu, categoryMenu } from '../data/menu.js'
 import { productsPath } from '../data/tabs.js'
+import { useWishlist } from './wishlist.js'
 import '../styles/header.css'
 
 // count 가 있는 아이콘(찜, 장바구니)은 옆에 작은 숫자를 보여 준다.
@@ -54,6 +55,7 @@ function Header() {
   const menuButtonRef = useRef(null)
   const closeButtonRef = useRef(null)
   const navigate = useNavigate()
+  const wishCount = useWishlist().length
 
   // 검색 아이콘: 상품 목록의 검색창으로 간다. 이미 그 화면이면 고른 tab 과 정렬을 둔 채 초점만 옮긴다.
   function goSearch() {
@@ -121,21 +123,25 @@ function Header() {
           </nav>
 
           <ul className="header-icons">
-            {icons.map(({ label, count, shape }) => (
-              <li key={label}>
-                <button
-                  type="button"
-                  aria-label={count === undefined ? label : `${label} ${count}개`}
-                  title={label}
-                  onClick={label === '검색' ? goSearch : undefined}
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    {shape}
-                  </svg>
-                  {count !== undefined && <span className="header-count">{count}</span>}
-                </button>
-              </li>
-            ))}
+            {icons.map(({ label, count: fixedCount, shape }) => {
+              // 찜 숫자는 고정값 대신 실제로 찜한 개수를 쓴다.
+              const count = label === '찜' ? wishCount : fixedCount
+              return (
+                <li key={label}>
+                  <button
+                    type="button"
+                    aria-label={count === undefined ? label : `${label} ${count}개`}
+                    title={label}
+                    onClick={label === '검색' ? goSearch : undefined}
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      {shape}
+                    </svg>
+                    {count !== undefined && <span className="header-count">{count}</span>}
+                  </button>
+                </li>
+              )
+            })}
             {/* 햄버거 버튼: 휴대폰 화면에서만 보인다. */}
             <li>
               <button

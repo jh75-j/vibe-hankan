@@ -1,0 +1,42 @@
+/* 왼쪽에도 버튼만큼 빈 칸을 두어 글자가 가운데에 오게 한다 */
+.top-banner {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+  padding: 0 var(--space-xs);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-desc);
+}
+
+/* 좁은 화면에서도 한 줄. 넘치면 말줄임표 */
+.top-banner p {
+  grid-column: 2;
+  margin: 0;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-banner button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.top-banner svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}

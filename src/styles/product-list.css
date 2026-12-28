@@ -123,3 +123,52 @@
     padding: var(--space-10) var(--space-s);
   }
 }
+
+/* 찜 버튼: 카드 버튼 안에는 버튼을 넣을 수 없어서, 이미지와 같은 크기의 자리를 위에 겹쳐 놓는다 */
+.product-card {
+  position: relative;
+}
+
+.product-wish-area {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  aspect-ratio: 1;
+  pointer-events: none; /* 하트 밖을 누르면 아래 카드가 눌린다 */
+}
+
+.product-wish {
+  position: absolute;
+  right: var(--space-xs);
+  bottom: var(--space-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.product-wish svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+
+.product-wish[aria-pressed='true'] {
+  color: var(--color-accent);
+}
+
+.product-wish[aria-pressed='true'] svg {
+  fill: currentColor;
+}
