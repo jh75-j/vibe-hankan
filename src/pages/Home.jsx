@@ -9,8 +9,8 @@ function Home() {
     <main>
       <Hero />
       <CategoryShortcuts />
-      <ProductList id="product-list" title="베스트" items={products} />
-      <ProductList id="new-products" title="신상품" items={newProducts} />
+      <ProductList id="product-list" title="베스트" items={products.slice(0, 4)} />
+      <ProductList id="new-products" title="신상품" items={newProducts.slice(0, 4)} />
       <Guide />
     </main>
   )
