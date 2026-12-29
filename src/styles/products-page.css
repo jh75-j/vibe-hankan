@@ -170,6 +170,25 @@
   background: var(--color-primary-dark);
 }
 
+/* card 격자 아래 '더보기' 버튼 */
+.products-load-more {
+  display: block;
+  margin: var(--space-24) auto 0;
+  padding: var(--space-10) var(--space-xxl);
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.products-load-more:hover {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
 /* 상품 목록 화면만: card 가 빨리 보이게 제목 위아래 간격을 줄인다 */
 .products.products-page {
   padding-top: var(--space-24);

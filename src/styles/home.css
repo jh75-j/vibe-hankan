@@ -41,4 +41,23 @@
     padding-top: var(--space-section-small);
     padding-bottom: var(--space-section-small);
   }
+
+  /* 베스트, 신상품: 한 줄로 놓고 옆으로 밀어서 본다 */
+  .home .products-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    /* card 2개 + 다음 card 가 살짝(0.3개) 보이는 폭 */
+    grid-auto-columns: calc((100% - 2 * var(--space-10)) / 2.3);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory; /* 손을 떼면 card 에 맞춰 멈춘다 */
+    /* 초점 테두리가 잘리지 않게 안쪽에 여백을 두고, 그만큼 바깥으로 넓혀 자리는 그대로 둔다 */
+    margin: -4px;
+    padding: 4px;
+    scroll-padding: 4px;
+    scrollbar-width: none;
+  }
+
+  .home .product-card {
+    scroll-snap-align: start;
+  }
 }

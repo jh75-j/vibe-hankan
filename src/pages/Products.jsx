@@ -27,6 +27,25 @@ const sortOptions = [
   { id: 'discount', label: '할인율순', compare: (a, b) => discountRate(b) - discountRate(a) },
 ]
 
+// 처음에 보여 주는 개수이자, '더보기'를 한 번 누를 때마다 늘어나는 개수
+const PAGE_SIZE = 12
+
+// 상품을 PAGE_SIZE 개씩 보여 준다. 더 볼 상품이 없으면 버튼을 숨긴다.
+function PagedGrid({ items }) {
+  const [count, setCount] = useState(PAGE_SIZE)
+
+  return (
+    <>
+      <ProductGrid items={items.slice(0, count)} />
+      {count < items.length && (
+        <button type="button" className="products-load-more" onClick={() => setCount(count + PAGE_SIZE)}>
+          더보기 ({count}/{items.length})
+        </button>
+      )}
+    </>
+  )
+}
+
 function Products() {
   const [params, setParams] = useSearchParams()
   // 고른 tab 은 주소에서 읽는다. 없거나 모르는 값이면 '전체'.
@@ -166,8 +185,8 @@ function Products() {
         </div>
 
         {items.length > 0 ? (
-          // key: tab 을 바꾸면 열려 있던 모달 상태를 비운다.
-          <ProductGrid key={tab.id} items={items} />
+          // key: 조건(tab, 가격대, 정렬, 검색어)을 바꾸면 다시 처음 개수부터 보여 주고, 모달 상태도 비운다.
+          <PagedGrid key={[tab.id, range.id, sort.id, keyword].join('|')} items={items} />
         ) : (
           <div className="products-empty">
             <p>{tab.items.length > 0 ? '조건에 맞는 상품이 없습니다' : '준비 중인 상품입니다'}</p>
