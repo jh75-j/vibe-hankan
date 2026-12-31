@@ -26,6 +26,7 @@ dist-ssr
 # 비밀 값, 배포 파일, 개인 설정
 .env
 .env.*
+!.env.example
 .mcp.json
 *.apk
 *.aab

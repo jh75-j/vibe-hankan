@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router-dom'
 import ProductGrid from '../components/ProductGrid.jsx'
+import ProductStatus from '../components/ProductStatus.jsx'
 import { productTabs } from '../data/tabs.js'
+import { useProducts } from '../lib/products.js'
 import '../styles/products-page.css'
 
 // 검색할 때는 띄어쓰기와 영문 대소문자를 따지지 않는다.
@@ -47,6 +49,7 @@ function PagedGrid({ items }) {
 }
 
 function Products() {
+  const { status, products } = useProducts()
   const [params, setParams] = useSearchParams()
   // 고른 tab 은 주소에서 읽는다. 없거나 모르는 값이면 '전체'.
   const tab = productTabs.find((t) => t.id === params.get('tab')) ?? productTabs[0]
@@ -63,7 +66,8 @@ function Products() {
     searchRef.current.focus()
   }
   // 고른 tab 안에서 가격대와 상품명이 맞는 상품을 찾고, 그 결과를 정렬한다.
-  const found = tab.items.filter(
+  const tabItems = products.filter(tab.match)
+  const found = tabItems.filter(
     (product) => (!range.price || sellPrice(product) === range.price) && normalize(product.name).includes(keyword),
   )
   const items = sort.compare ? found.toSorted(sort.compare) : found
@@ -168,7 +172,7 @@ function Products() {
 
         <div className="products-toolbar">
           <p className="products-count" role="status">
-            {countLabel} {items.length}개
+            {status === 'ready' && `${countLabel} ${items.length}개`}
           </p>
           <select
             className="products-sort"
@@ -184,13 +188,15 @@ function Products() {
           </select>
         </div>
 
-        {items.length > 0 ? (
-          // key: 조건(tab, 가격대, 정렬, 검색어)을 바꾸면 다시 처음 개수부터 보여 주고, 모달 상태도 비운다.
+        {status !== 'ready' ? (
+          <ProductStatus status={status} />
+        ) : items.length > 0 ? (
+          // key: 조건(tab, 가격대, 정렬, 검색어)을 바꾸면 다시 처음 개수부터 보여 준다.
           <PagedGrid key={[tab.id, range.id, sort.id, keyword].join('|')} items={items} />
         ) : (
           <div className="products-empty">
-            <p>{tab.items.length > 0 ? '조건에 맞는 상품이 없습니다' : '준비 중인 상품입니다'}</p>
-            {tab.items.length > 0 && (
+            <p>{tabItems.length > 0 ? '조건에 맞는 상품이 없습니다' : '준비 중인 상품입니다'}</p>
+            {tabItems.length > 0 && (
               <button type="button" className="products-reset" onClick={resetFilters}>
                 조건 지우기
               </button>

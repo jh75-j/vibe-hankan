@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { productImage } from '../data/products.js'
+import { productImage } from '../lib/products.js'
 import '../styles/product-modal.css'
 
 const won = (n) => `${n.toLocaleString('ko-KR')}원`

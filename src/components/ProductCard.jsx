@@ -1,4 +1,4 @@
-import { productImage } from '../data/products.js'
+import { productImage } from '../lib/products.js'
 import { toggleWish, useWishlist } from './wishlist.js'
 
 const won = (n) => `${n.toLocaleString('ko-KR')}원`

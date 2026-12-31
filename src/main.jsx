@@ -15,6 +15,7 @@ import TopBanner from './components/TopBanner.jsx'
 import Header from './components/Header.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
 import Footer from './components/Footer.jsx'
+import ProductDetail from './components/ProductDetail.jsx'
 import './styles/theme.css'
 import './styles/global.css'
 
@@ -38,6 +39,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
+      <ProductDetail />
     </HashRouter>
   </StrictMode>,
 )

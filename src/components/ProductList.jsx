@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import ProductGrid from './ProductGrid.jsx'
+import ProductStatus from './ProductStatus.jsx'
 
 // 메인 섹션에 보여 주는 최대 개수
 const MAX_ITEMS = 4
 
 // 베스트, 신상품처럼 제목과 상품만 다른 섹션에 같이 쓴다.
-function ProductList({ id, title, items, moreTo }) {
+function ProductList({ id, title, status, items, moreTo }) {
   const titleId = `${id}-title`
 
   return (
@@ -20,7 +21,7 @@ function ProductList({ id, title, items, moreTo }) {
           </Link>
         )}
       </div>
-      <ProductGrid items={items.slice(0, MAX_ITEMS)} />
+      {status === 'ready' ? <ProductGrid items={items.slice(0, MAX_ITEMS)} /> : <ProductStatus status={status} />}
     </section>
   )
 }
