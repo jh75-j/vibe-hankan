@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { productImage } from '../lib/products.js'
+import ProductBuy from './ProductBuy.jsx'
+import { isLowStock, productImage, stockText } from '../lib/products.js'
 import '../styles/product-modal.css'
 
 const won = (n) => `${n.toLocaleString('ko-KR')}원`
@@ -70,10 +71,10 @@ function ProductModal({ product, onClose }) {
           </p>
 
           <p className="product-modal-desc">{desc}</p>
-          <p className={soldOut ? 'product-modal-stock is-soldout' : 'product-modal-stock'}>
-            {soldOut ? '품절' : `재고 ${stock}개`}
-          </p>
+          <p className={isLowStock(stock) ? 'product-modal-stock is-low' : 'product-modal-stock'}>{stockText(stock)}</p>
         </div>
+
+        <ProductBuy product={product} />
       </div>
     </dialog>
   )

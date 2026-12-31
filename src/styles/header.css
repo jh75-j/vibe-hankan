@@ -55,9 +55,9 @@
 .header-util ul {
   justify-content: flex-end;
   gap: var(--space-m);
-  padding-top: var(--space-xs);
-  font-size: var(--font-size-small);
-  color: var(--color-text-muted);
+  padding-top: var(--space-xxs);
+  font-size: var(--font-size-desc);
+  color: var(--color-text-sub);
 }
 
 /* 메인 줄: 로고 / 카테고리(가운데) / 아이콘 */
@@ -73,7 +73,7 @@
 .header-logo {
   font-family: var(--font-title);
   grid-area: logo;
-  font-size: var(--font-size-section);
+  font-size: var(--font-size-logo);
   font-weight: var(--font-weight-heavy);
   color: var(--color-primary);
   white-space: nowrap;
@@ -87,8 +87,8 @@
 }
 
 .header-category ul {
-  gap: var(--space-32);
-  font-size: var(--font-size-menu);
+  gap: var(--space-xl);
+  font-size: var(--font-size-item);
   font-weight: var(--font-weight-medium);
 }
 
@@ -106,13 +106,15 @@
 .header .header-icons button {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-6) var(--space-2);
+  justify-content: center;
+  gap: var(--space-xxs);
+  min-width: var(--button-height-small);
+  height: var(--button-height-small);
 }
 
 .header-icons svg {
-  width: 22px;
-  height: 22px;
+  width: var(--icon-size);
+  height: var(--icon-size);
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
@@ -121,9 +123,23 @@
 }
 
 .header-count {
-  font-size: var(--font-size-tiny);
+  font-size: var(--font-size-desc);
   font-weight: var(--font-weight-bold);
   color: var(--color-accent);
+}
+
+/* 장바구니 숫자가 바뀔 때 한 번 커졌다 작아진다. '움직임 줄이기'를 켠 사람에게는 움직이지 않는다 */
+@media (prefers-reduced-motion: no-preference) {
+  .header-count.is-bouncing {
+    display: inline-block; /* 글자 줄 안에서도 크기가 바뀌게 한다 */
+    animation: header-count-bounce 0.4s ease-out;
+  }
+}
+
+@keyframes header-count-bounce {
+  40% {
+    transform: scale(1.5);
+  }
 }
 
 /* 햄버거 버튼과 오른쪽 메뉴(drawer)는 휴대폰에서만 쓴다 */
@@ -147,8 +163,7 @@ html {
   }
 
   .header-util ul {
-    gap: var(--space-10);
-    font-size: var(--font-size-tiny);
+    gap: var(--space-s);
   }
 
   .header-main {
@@ -157,18 +172,13 @@ html {
       'logo icons'
       'category category';
     min-height: 0;
-    padding-top: var(--space-6);
-  }
-
-  .header-logo {
-    font-size: var(--font-size-logo-small);
+    padding-top: var(--space-xs);
   }
 
   .header-category ul {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0 var(--space-32);
-    font-size: var(--font-size-desc);
+    gap: 0 var(--space-xl);
   }
 }
 
@@ -197,6 +207,16 @@ html {
     grid-template-areas: 'logo icons';
     min-height: 56px;
     padding-top: 0;
+  }
+
+  .header-logo {
+    font-size: var(--font-size-section-small);
+  }
+
+  /* 버튼이 44px 로 넓으므로 사이는 붙이고, 끝 아이콘은 화면 여백 선에 맞춘다 */
+  .header .header-icons {
+    gap: 0;
+    margin-right: calc((var(--icon-size) - var(--button-height-small)) / 2);
   }
 
   .header .header-icons .header-menu-button {
@@ -277,13 +297,17 @@ html {
 
   .drawer .drawer-close {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--button-height-small);
+    height: var(--button-height-small);
     margin-left: auto;
-    padding: var(--space-xs) 0;
+    margin-right: calc((var(--icon-size) - var(--button-height-small)) / 2);
   }
 
   .drawer-close svg {
-    width: 24px;
-    height: 24px;
+    width: var(--icon-size);
+    height: var(--icon-size);
     fill: none;
     stroke: currentColor;
     stroke-width: 1.7;
@@ -307,7 +331,7 @@ html {
     margin-top: var(--space-s);
     padding-top: var(--space-s);
     border-top: 1px solid var(--color-border);
-    color: var(--color-text-muted);
+    color: var(--color-text-sub);
     font-size: var(--font-size-desc);
   }
 }

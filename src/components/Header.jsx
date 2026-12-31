@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { utilMenu, utilPaths, categoryMenu } from '../data/menu.js'
 import { productTabs, productsPath } from '../data/tabs.js'
+import { useCart } from './cart.js'
 import { useWishlist } from './wishlist.js'
 import '../styles/header.css'
 
-// count 가 있는 아이콘(찜, 장바구니)은 옆에 작은 숫자를 보여 준다.
 const icons = [
   {
     label: '검색',
@@ -18,12 +18,10 @@ const icons = [
   },
   {
     label: '찜',
-    count: 0,
     shape: <path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20Z" />,
   },
   {
     label: '장바구니',
-    count: 0,
     shape: (
       <>
         <path d="M5 8h14l-1 12H6L5 8Z" />
@@ -91,6 +89,23 @@ function UtilItem({ name, onSelect }) {
   )
 }
 
+// 장바구니 숫자. 처음 열 때는 가만히 있고, 숫자가 바뀔 때마다 한 번 커졌다 작아진다.
+function CartCount({ count }) {
+  const [shown, setShown] = useState(count)
+  const [bounces, setBounces] = useState(0) // 바뀐 횟수. key 로 써서 움직임을 처음부터 다시 시작한다.
+
+  if (count !== shown) {
+    setShown(count)
+    setBounces(bounces + 1)
+  }
+
+  return (
+    <span key={bounces} className={bounces > 0 ? 'header-count is-bouncing' : 'header-count'}>
+      {count}
+    </span>
+  )
+}
+
 // 화면으로 이동하는 아이콘의 주소
 const iconPaths = { 찜: '/mypage', 장바구니: '/cart' }
 
@@ -100,7 +115,11 @@ function Header() {
   const menuButtonRef = useRef(null)
   const closeButtonRef = useRef(null)
   const navigate = useNavigate()
-  const wishCount = useWishlist().length
+  // 아이콘 옆 숫자: 찜은 상품 개수, 장바구니는 담은 수량의 합
+  const counts = {
+    찜: useWishlist().length,
+    장바구니: useCart().reduce((sum, item) => sum + item.quantity, 0),
+  }
   const currentCategory = activeCategory(useLocation())
 
   // 검색 아이콘: 상품 목록의 검색창으로 간다. 이미 그 화면이면 고른 tab 과 정렬을 둔 채 초점만 옮긴다.
@@ -169,9 +188,8 @@ function Header() {
           </nav>
 
           <ul className="header-icons">
-            {icons.map(({ label, count: fixedCount, shape }) => {
-              // 찜 숫자는 고정값 대신 실제로 찜한 개수를 쓴다.
-              const count = label === '찜' ? wishCount : fixedCount
+            {icons.map(({ label, shape }) => {
+              const count = counts[label] // 검색은 숫자가 없다
               return (
                 <li key={label}>
                   <button
@@ -183,7 +201,11 @@ function Header() {
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       {shape}
                     </svg>
-                    {count !== undefined && <span className="header-count">{count}</span>}
+                    {label === '장바구니' ? (
+                      <CartCount count={count} />
+                    ) : (
+                      count !== undefined && <span className="header-count">{count}</span>
+                    )}
                   </button>
                 </li>
               )

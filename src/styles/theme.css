@@ -30,18 +30,19 @@
   --font-body: 'Noto Sans KR', sans-serif;
 
   /* 글자 크기 */
-  --font-size-section: 22px;
-  --font-size-section-title: 28px; /* PC 섹션 제목 */
-  --font-size-section-small: 18px;
-  --font-size-item: 16px;
-  --font-size-desc: 14px;
-  --font-size-small: 12px;
-  --font-size-tiny: 11px;
-  --font-size-menu: 15px;
-  --font-size-lead: 17px;
-  --font-size-logo-small: 19px;
+  --font-size-section-title: 28px; /* 큰 제목 (PC, 태블릿), 상세 창 가격 */
+  --font-size-section-small: 18px; /* 큰 제목 (휴대폰), 상세 창 상품명 */
+  --font-size-item: 16px; /* 작은 제목, 본문 */
+  --font-size-desc: 14px; /* 작은 글자. 이보다 작은 글자는 쓰지 않는다 */
+  --font-size-logo: 22px; /* 로고 (PC, 태블릿) */
+  --font-size-symbol: 28px; /* 화살표와 × 표시 */
   --font-size-hero: 44px;
   --font-size-hero-small: 32px;
+
+  /* 줄 간격 */
+  --line-height-title: 1.3; /* 배너 제목, 큰 제목 */
+  --line-height-subtitle: 1.4; /* 작은 제목 */
+  --line-height-body: 1.6; /* 본문, 작은 글자 */
 
   /* 글자 굵기 */
   --font-weight-normal: 400;
@@ -49,7 +50,8 @@
   --font-weight-bold: 700;
   --font-weight-heavy: 800;
 
-  /* 간격과 크기 */
+  /* 간격: 4 / 8 / 12 / 16 / 20 / 28 / 40 / 80px 만 쓴다 */
+  --space-xxs: 4px;
   --space-xs: 8px;
   --space-s: 12px;
   --space-m: 16px;
@@ -57,17 +59,20 @@
   --space-xl: 28px;
   --space-xxl: 40px;
   --space-section: 80px; /* 메인 섹션 위아래 간격 */
-  --space-section-small: 48px; /* 휴대폰 */
-  --space-2: 2px;
-  --space-6: 6px;
-  --space-10: 10px;
-  --space-14: 14px;
-  --space-18: 18px;
-  --space-24: 24px;
-  --space-26: 26px;
-  --space-32: 32px;
-  --hero-art-space: 170px; /* 좁은 화면에서 hero 그림이 보일 자리 */
+  --space-section-small: 40px; /* 휴대폰 */
+
+  /* 모서리 */
+  --radius-small: 8px; /* 정렬 상자 */
   --radius-card: 12px;
+  --radius-pill: 999px; /* 버튼, tab, 검색창, badge */
+
+  /* 버튼 */
+  --button-height: 48px; /* 주 버튼 */
+  --button-height-small: 44px; /* 보조, 고르는, 아이콘 버튼 */
+  --icon-size: 22px;
+
+  /* 크기 */
+  --hero-art-space: 170px; /* 좁은 화면에서 hero 그림이 보일 자리 */
   --content-width: 1200px;
   --header-util-height: 28px;
 }

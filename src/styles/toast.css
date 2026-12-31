@@ -1,0 +1,35 @@
+/* 잠깐 떴다가 사라지는 안내의 모양. 뜨는 자리는 쓰는 화면에서 정한다 */
+.toast {
+  left: 50%;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap; /* 좁으면 링크가 아랫줄로 내려간다 */
+  align-items: center;
+  justify-content: center;
+  column-gap: var(--space-s);
+  width: max-content;
+  max-width: calc(100% - var(--space-m) * 2);
+  padding: var(--space-xxs) var(--space-l);
+  border-radius: var(--radius-card);
+  background: var(--color-text);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-desc);
+  line-height: var(--line-height-body);
+  transform: translateX(-50%);
+}
+
+.toast a,
+.toast button {
+  padding: var(--space-s) 0;
+  border: 0;
+  background: none;
+  color: var(--color-secondary);
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.toast:empty {
+  padding: 0; /* 안내가 없으면 보이지 않는다 */
+}

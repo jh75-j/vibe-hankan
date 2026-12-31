@@ -1,0 +1,204 @@
+/* 장바구니 화면의 담은 상품 목록, 합계, 주문하기. 화면 틀과 제목은 page.css 를 쓴다 */
+/* 삭제한 뒤 초점만 받는 제목이라 테두리는 그리지 않는다 */
+.cart-title:focus {
+  outline: none;
+}
+
+.cart-list {
+  display: grid;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+/* 왼쪽 사진, 가운데 정보, 오른쪽 금액. 정보 아래에 수량과 삭제 */
+.cart-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-s) var(--space-m);
+  padding: var(--space-m);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.cart-image {
+  grid-row: span 2;
+  border-radius: var(--radius-small);
+  object-fit: cover;
+}
+
+.cart-info {
+  min-width: 0;
+}
+
+.cart-name {
+  margin: 0;
+  font-size: var(--font-size-item);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-subtitle);
+  word-break: keep-all;
+}
+
+.cart-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cart-name a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.cart-price,
+.cart-stock {
+  margin: var(--space-xxs) 0 0;
+  font-size: var(--font-size-desc);
+  line-height: var(--line-height-body);
+  color: var(--color-text-sub);
+}
+
+.cart-stock.is-low {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent);
+}
+
+/* 품절 표시가 위의 가격에 닿지 않게 한다 */
+.cart-stock .badge {
+  display: inline-block;
+  margin: var(--space-xxs) var(--space-xxs) 0 0;
+}
+
+.cart-amount {
+  font-size: var(--font-size-section-small);
+  font-weight: var(--font-weight-heavy);
+  white-space: nowrap;
+  color: var(--color-accent);
+}
+
+.cart-controls {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap; /* 아주 좁으면 삭제가 아랫줄로 내려간다 */
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.cart-remove {
+  margin-left: auto; /* 품절이라 수량이 없어도 오른쪽에 둔다 */
+  min-height: var(--button-height-small);
+  padding: 0 var(--space-m);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cart-remove:hover {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* 맨 아래: 합계, 배송비 안내, 주문하기 */
+.cart-summary {
+  margin-top: var(--space-l);
+  text-align: right;
+}
+
+.cart-total {
+  margin: 0;
+  font-size: var(--font-size-item);
+}
+
+.cart-total strong {
+  margin-left: var(--space-xs);
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-heavy);
+  color: var(--color-accent);
+}
+
+.cart-shipping {
+  margin: var(--space-xxs) 0 0;
+  font-size: var(--font-size-desc);
+  line-height: var(--line-height-body);
+  color: var(--color-text-sub);
+}
+
+.cart-order {
+  margin-top: var(--space-m);
+}
+
+.cart-order button {
+  min-height: var(--button-height);
+  padding: 0 var(--space-xxl);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.cart-order button:hover {
+  background: var(--color-primary-dark);
+}
+
+.cart-order button:disabled {
+  background: var(--color-border);
+  color: var(--color-text-sub);
+  cursor: not-allowed;
+}
+
+.cart-toast {
+  position: fixed;
+  bottom: var(--space-l);
+  z-index: 1;
+}
+
+/* 휴대폰: 주문하기를 화면 아래에 고정한다. footer 가 가려지지 않게 그만큼 아래를 비운다 */
+@media (max-width: 767px) {
+  .cart-order {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    padding: var(--space-s) var(--space-l);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .cart-order button {
+    width: 100%;
+  }
+
+  body:has(.cart-order) {
+    padding-bottom: calc(var(--button-height) + var(--space-s) * 2);
+  }
+
+  /* 고정된 주문하기 바로 위 */
+  .cart-toast {
+    bottom: calc(var(--button-height) + var(--space-s) * 3);
+  }
+
+  .cart-item {
+    gap: var(--space-s);
+    padding: var(--space-s);
+  }
+
+  .cart-remove {
+    padding: 0 var(--space-s);
+  }
+
+  .cart-amount {
+    font-size: var(--font-size-item);
+  }
+}

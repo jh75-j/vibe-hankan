@@ -10,6 +10,7 @@
   margin: 0 0 var(--space-l);
   font-family: var(--font-title);
   font-size: var(--font-size-section-title);
+  line-height: var(--line-height-title);
   text-align: center;
 }
 
@@ -43,13 +44,14 @@
 .guide-step-title {
   margin: var(--space-s) 0 var(--space-xs);
   font-size: var(--font-size-item);
+  line-height: var(--line-height-subtitle);
 }
 
 .guide-step-desc {
   margin: 0;
   color: var(--color-text-sub);
   font-size: var(--font-size-desc);
-  line-height: 1.6;
+  line-height: var(--line-height-body);
 }
 
 /* 좁은 화면: 세로로 (media query 의 폭에는 CSS 변수를 쓸 수 없다) */
@@ -58,12 +60,15 @@
     padding: var(--space-xl) var(--space-l);
   }
 
-  .guide-title {
-    font-size: var(--font-size-section-small);
-  }
-
   .guide-list {
     grid-template-columns: 1fr;
     gap: var(--space-s);
+  }
+}
+
+/* 휴대폰: 큰 제목을 작게 */
+@media (max-width: 767px) {
+  .guide-title {
+    font-size: var(--font-size-section-small);
   }
 }

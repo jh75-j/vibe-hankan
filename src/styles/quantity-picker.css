@@ -1,0 +1,35 @@
+/* 수량 −/+. 상품 상세와 장바구니가 같이 쓴다 */
+.quantity-picker {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: var(--button-height);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+.quantity-picker span {
+  min-width: var(--space-xl);
+  font-size: var(--font-size-item);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+}
+
+.quantity-picker button {
+  width: var(--button-height-small);
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: var(--font-size-item);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.quantity-picker button:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}

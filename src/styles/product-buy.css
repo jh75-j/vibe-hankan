@@ -1,0 +1,66 @@
+/* 상품 상세의 수량 선택, 합계, 장바구니 담기. 상세 창 맨 아래에 붙어 있어서 내용을 스크롤해도 항상 보인다 */
+.product-buy {
+  position: sticky;
+  bottom: 0;
+  padding: var(--space-s) var(--space-l) var(--space-l);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+/* 왼쪽 수량, 오른쪽 담기 버튼 */
+.product-buy-row {
+  display: flex;
+  gap: var(--space-s);
+}
+
+.product-buy-add {
+  flex: 1;
+  height: var(--button-height);
+  padding: 0 var(--space-m);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: inherit;
+  font-size: var(--font-size-item);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.product-buy-add:hover {
+  background: var(--color-primary-dark);
+}
+
+.product-buy-add:disabled {
+  background: var(--color-border);
+  color: var(--color-text-sub);
+  cursor: not-allowed;
+}
+
+/* 수량 아래 합계 */
+.product-buy-total {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--font-size-desc);
+  line-height: var(--line-height-body);
+  color: var(--color-text-sub);
+}
+
+.product-buy-total strong {
+  margin-left: var(--space-xxs);
+  font-size: var(--font-size-section-small);
+  font-weight: var(--font-weight-heavy);
+  color: var(--color-accent);
+}
+
+/* 담기 줄 바로 위에 잠깐 떴다가 사라지는 안내 */
+.product-buy-toast {
+  position: absolute;
+  bottom: calc(100% + var(--space-s));
+}
+
+@media (max-width: 767px) {
+  .product-buy {
+    padding: var(--space-s) var(--space-m) var(--space-m);
+  }
+}

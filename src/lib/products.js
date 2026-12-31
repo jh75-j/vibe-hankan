@@ -40,5 +40,13 @@ export function useProducts() {
 // 상품 사진 주소. 배포 주소(base)에서도 보이도록 BASE_URL 을 붙인다.
 export const productImage = (image) => `${import.meta.env.BASE_URL}${image}`
 
+// 재고 안내. 5개 이하면 강조해서 '남은 수량'으로 알려 준다.
+export const isLowStock = (stock) => stock <= 5
+
+export function stockText(stock) {
+  if (stock === 0) return '품절된 상품이에요'
+  return isLowStock(stock) ? `남은 수량 ${stock}개` : `재고 ${stock}개`
+}
+
 // 사이트가 열릴 때 한 번 불러온다.
 loadProducts()
